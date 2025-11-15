@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Báo cáo Đồ án: Hệ thống Nhận dạng Biển số xe Tự động</title>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #34495e;
+            --accent-color: #3498db;
+            --light-gray: #ecf0f1;
+            --dark-gray: #bdc3c7;
+            --text-color: #34495e;
+            --card-bg: #ffffff;
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.8;
+            margin: 0;
+            padding: 0;
+            background-color: var(--light-gray);
+            color: var(--text-color);
+        }
+
+        .container {
+            width: 85%;
+            max-width: 1200px;
+            margin: 30px auto;
+            overflow: hidden;
+            padding: 0 20px;
+        }
+
+        header {
+            background: var(--primary-color);
+            color: #fff;
+            padding: 2rem 0;
+            text-align: center;
+            border-bottom: 5px solid var(--accent-color);
+        }
+
+        header h1 {
+            margin: 0;
+            font-size: 2.8em;
+            font-weight: 700;
+        }
+        
+        header p {
+            margin-top: 10px;
+            font-size: 1.1em;
+            color: var(--dark-gray);
+        }
+
+        .tabs {
+            list-style: none;
+            padding: 0;
+            margin: 0 0 30px 0;
+            display: flex;
+            background: var(--secondary-color);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .tabs li {
+            color: #fff;
+            padding: 18px 25px;
+            cursor: pointer;
+            flex-grow: 1;
+            text-align: center;
+            font-weight: 700;
+            transition: background-color 0.3s ease;
+        }
+
+        .tabs li:hover {
+            background-color: #4a627a;
+        }
+
+        .tabs li.active {
+            background: var(--accent-color);
+            color: #fff;
+        }
+
+        .tab-content {
+            display: none;
+            background: var(--card-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+            font-size: 2em;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-size: 1.6em;
+            margin-top: 30px;
+            margin-bottom: 15px;
+        }
+
+        h4 {
+            color: var(--accent-color);
+            font-size: 1.2em;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        code {
+            background-color: #e8e8e8;
+            padding: 3px 6px;
+            border-radius: 4px;
+            font-family: 'Courier New', Courier, monospace;
+            border: 1px solid #ddd;
+            font-size: 0.9em;
+        }
+        
+        pre {
+            background-color: #2d2d2d;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+            font-family: 'Courier New', Courier, monospace;
+        }
+
+        ul.task-list {
+            list-style-type: none;
+            padding-left: 0;
+        }
+        
+        ul.task-list li {
+            margin-bottom: 15px;
+            padding-left: 25px;
+            position: relative;
+        }
+
+        ul.task-list li::before {
+            content: '✔';
+            color: var(--accent-color);
+            position: absolute;
+            left: 0;
+            font-weight: bold;
+        }
+
+        .presentation p {
+            text-indent: 2em;
+            margin-bottom: 1em;
+            text-align: justify;
+        }
+        
+        .member-info {
+            padding-bottom: 20px;
+            border-bottom: 1px solid var(--light-gray);
+            margin-bottom: 20px;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Báo cáo Đồ án: Hệ thống Nhận dạng Biển số xe Tự động</h1>
+        <p>Nhóm thực hiện: Lữ Trung Anh - Nguyễn Văn Dũng - Phạm Gia Bách</p>
+    </header>
+    <div class="container">
+        <ul class="tabs">
+            <li class="tab-link active" data-tab="tab-1">Quy Trình Dự Án</li>
+            <li class="tab-link" data-tab="tab-2">Lữ Trung Anh</li>
+            <li class="tab-link" data-tab="tab-3">Nguyễn Văn Dũng</li>
+            <li class="tab-link" data-tab="tab-4">Phạm Gia Bách</li>
+        </ul>
+
+        <!-- TAB 1: QUY TRÌNH DỰ ÁN -->
+        <div id="tab-1" class="tab-content active">
+            <h2>Tổng quan Quy trình Thực hiện Dự án</h2>
+            <p>Dự án được cấu trúc thành ba giai đoạn chính, tuần tự và liên kết, nhằm xây dựng một hệ thống nhận dạng biển số xe hoàn chỉnh từ khâu dữ liệu thô đến sản phẩm phần mềm cuối cùng. Mỗi giai đoạn được phân công cho một thành viên chuyên trách, đảm bảo tính chuyên môn hóa và hiệu quả trong quá trình thực hiện.</p>
+            
+            <h3>Giai đoạn 1: Chuẩn bị Dữ liệu và Huấn luyện Mô hình Học sâu</h3>
+            <h4>Mục tiêu: Xây dựng các mô hình AI có khả năng phát hiện vị trí biển số và nhận dạng ký tự.</h4>
+            <ul class="task-list">
+                <li><strong>Phân tích và Tiền xử lý Dữ liệu:</strong> Tải và giải nén hai bộ dữ liệu (<code>LP_detection.zip</code> và <code>char_detection.zip</code>). Tiến hành phân tích cấu trúc, bao gồm các thư mục con <code>train/</code>, <code>val/</code>, <code>images/</code>, và <code>labels/</code>. Đảm bảo các tệp nhãn tuân thủ định dạng YOLO: <code><class_id> <x_center> <y_center> <width> <height></code>.</li>
+                <li><strong>Thiết lập Môi trường Huấn luyện:</strong> Cấu hình môi trường trên nền tảng Google Colab, tận dụng tài nguyên GPU (Tesla T4) để tối ưu hóa thời gian huấn luyện. Cài đặt các thư viện lõi bao gồm <code>PyTorch</code>, <code>torchvision</code>, và mã nguồn <code>YOLOv5</code> từ Ultralytics.</li>
+                <li><strong>Huấn luyện Mô hình Phát hiện Biển số (LP Detector):</strong>
+                    <ul>
+                        <li>Sử dụng bộ dữ liệu <code>LP_detection</code> với một lớp duy nhất là "license-plate".</li>
+                        <li>Áp dụng kỹ thuật Học chuyển giao (Transfer Learning) bằng cách tinh chỉnh (fine-tune) từ mô hình <code>yolov5n.pt</code> đã được huấn luyện trước.</li>
+                        <li>Thực thi quá trình huấn luyện và theo dõi các chỉ số hiệu năng như Precision, Recall, và mAP (mean Average Precision) để đánh giá độ chính xác của mô hình trong việc khoanh vùng biển số.</li>
+                    </ul>
+                </li>
+                <li><strong>Huấn luyện Mô hình Nhận dạng Ký tự (OCR):</strong>
+                    <ul>
+                        <li>Sử dụng bộ dữ liệu <code>char_detection</code> với 36 lớp, tương ứng với các ký tự chữ và số (A-Z, 0-9).</li>
+                        <li>Lặp lại quy trình huấn luyện tương tự như trên, tập trung vào khả năng phân loại chính xác từng ký tự.</li>
+                    </ul>
+                </li>
+                 <li><strong>Lưu trữ và Bàn giao Mô hình:</strong> Trích xuất các tệp trọng số có hiệu năng tốt nhất (<code>best.pt</code>) từ mỗi quá trình huấn luyện, đổi tên thành <code>LP_detector_nano_61.pt</code> và <code>LP_ocr_nano_62.pt</code>, sau đó bàn giao cho giai đoạn tiếp theo.</li>
+            </ul>
+
+            <h3>Giai đoạn 2: Xây dựng Module Xử lý Logic và Tích hợp Thuật toán</h3>
+            <h4>Mục tiêu: Phát triển các thuật toán xử lý ảnh và logic nghiệp vụ để kết nối các mô hình AI thành một hệ thống xử lý hoàn chỉnh.</h4>
+             <ul class="task-list">
+                <li><strong>Phát triển Thuật toán Tiền xử lý Ảnh:</strong> Xây dựng hàm <code>deskew()</code> trong module <code>function/utils_rotate.py</code>. Hàm này áp dụng các kỹ thuật xử lý ảnh hình thái của OpenCV, bao gồm tìm đường bao (contour), xác định hình chữ nhật bao quanh có diện tích nhỏ nhất (<code>minAreaRect</code>), và thực hiện phép biến đổi affine (<code>affine transformation</code>) để hiệu chỉnh góc nghiêng của ảnh biển số đầu vào.</li>
+                <li><strong>Phát triển Thuật toán Hậu xử lý:</strong> Xây dựng hàm <code>read_plate()</code> trong module <code>function/helper.py</code>. Hàm này thực hiện phân cụm các ký tự dựa trên toạ độ trục Y để xác định biển số là loại 1 dòng hay 2 dòng. Sau đó, tiến hành sắp xếp các ký tự trong mỗi dòng theo toạ độ trục X để tái cấu trúc thành chuỗi biển số có trật tự chính xác.</li>
+                <li><strong>Xây dựng Pipeline Xử lý Trung tâm:</strong> Thiết kế và lập trình hàm điều phối <code>process_single_frame()</code>. Hàm này đóng vai trò là pipeline xử lý chính, thực hiện tuần tự các bước:
+                    <ol>
+                        <li>Gọi mô hình LP Detector để thu được tọa độ vùng chứa biển số.</li>
+                        <li>Trích xuất (crop) vùng ảnh biển số từ ảnh gốc.</li>
+                        <li>Áp dụng hàm <code>deskew()</code> để làm thẳng vùng ảnh đã trích xuất.</li>
+                        <li>Truyền ảnh đã làm thẳng vào mô hình OCR và hàm <code>read_plate()</code> để nhận dạng và sắp xếp ký tự.</li>
+                        <li>Vẽ kết quả (khung bao và chuỗi ký tự) lên ảnh gốc và trả về.</li>
+                    </ol>
+                </li>
+            </ul>
+
+            <h3>Giai đoạn 3: Thiết kế Giao diện Người dùng (GUI) và Xây dựng Ứng dụng</h3>
+            <h4>Mục tiêu: Đóng gói toàn bộ hệ thống logic và AI vào một ứng dụng phần mềm có giao diện đồ họa thân thiện, dễ thao tác.</h4>
+             <ul class="task-list">
+                <li><strong>Thiết kế và Triển khai Giao diện:</strong> Sử dụng thư viện <code>Tkinter</code> để xây dựng giao diện người dùng (GUI) trong file <code>app.py</code>. Bố cục được chia thành các khu vực chức năng rõ ràng: Panel điều khiển (chọn ảnh, webcam), Panel hiển thị (ảnh gốc, ảnh kết quả), và Panel thông tin (kết quả nhận dạng). Các widget cụ thể bao gồm <code>tk.Frame</code>, <code>tk.Label</code>, <code>tk.Button</code>, và <code>ttk.Spinbox</code>.</li>
+                <li><strong>Lập trình Xử lý Sự kiện:</strong> Gắn các hàm xử lý (event handlers) cho từng tương tác của người dùng. Các sự kiện chính bao gồm lựa chọn tệp ảnh, xử lý ảnh tĩnh, khởi động/dừng luồng video từ webcam, và lưu trữ hình ảnh kết quả.</li>
+                <li><strong>Tối ưu hóa Hiệu năng Ứng dụng:</strong> Triển khai cơ chế tải mô hình (<code>torch.hub.load</code>) một lần duy nhất khi ứng dụng khởi chạy, nhằm giảm thiểu độ trễ cho các tác vụ xử lý về sau. Đối với chế độ webcam, sử dụng phương thức <code>root.after()</code> để tạo một vòng lặp không chặn (non-blocking loop), đảm bảo giao diện luôn phản hồi trong khi video đang được xử lý.</li>
+                <li><strong>Triển khai Cơ chế Xử lý Lỗi:</strong> Tích hợp module <code>messagebox</code> để cung cấp các thông báo lỗi, cảnh báo và thông tin một cách trực quan, giúp người dùng hiểu rõ trạng thái của ứng dụng và xử lý các tình huống ngoại lệ (ví dụ: không tìm thấy file, không thể kết nối webcam).</li>
+            </ul>
+        </div>
+
+        <!-- TAB 2: Thành viên A -->
+        <div id="tab-2" class="tab-content">
+            <div class="member-info">
+                <h3>Lữ Trung Anh</h3>
+                <h4>Vai trò: Chuyên gia Trí tuệ Nhân tạo và Dữ liệu (AI & Data Specialist)</h4>
+            </div>
+            <h4>Phạm vi Công việc:</h4>
+            <ul class="task-list">
+                <li>Chịu trách nhiệm chính trong việc thu thập, phân tích và tiền xử lý hai bộ dữ liệu cho bài toán phát hiện đối tượng và nhận dạng ký tự.</li>
+                <li>Kiểm tra, xác thực định dạng và tính toàn vẹn của các tệp nhãn dữ liệu theo tiêu chuẩn của YOLO.</li>
+                <li>Cấu hình và quản lý môi trường huấn luyện trên nền tảng Google Colab, bao gồm cài đặt các phiên bản tương thích của PyTorch, CUDA và các thư viện phụ thuộc.</li>
+                <li>Soạn thảo các tệp cấu hình dữ liệu (<code>.yaml</code>), định nghĩa đường dẫn, số lượng và tên các lớp đối tượng cho từng bài toán.</li>
+                <li>Thực thi và giám sát các phiên huấn luyện mô hình, sử dụng TensorBoard để phân tích các đường cong học (learning curves) và các chỉ số hiệu năng (mAP, Precision, Recall).</li>
+                <li>Đánh giá, lựa chọn và xuất các tệp trọng số (<code>.pt</code>) đạt hiệu năng tốt nhất để bàn giao cho giai đoạn phát triển thuật toán.</li>
+            </ul>
+
+            <h4>Nội dung Thuyết trình:</h4>
+            <div class="presentation">
+                <p>Kính thưa Thầy Giáo, em là Lữ Trung Anh. Trong dự án này, em đảm nhiệm vai trò xây dựng nền tảng Trí tuệ Nhân tạo, bao gồm các công đoạn từ xử lý dữ liệu đến huấn luyện mô hình học sâu.</p>
+                <p>Nhiệm vụ của em là tạo ra hai mô hình chuyên biệt. Mô hình thứ nhất có chức năng định vị chính xác biển số xe trong một khung hình. Mô hình thứ hai có khả năng nhận dạng 36 loại ký tự khác nhau trên một ảnh biển số đã được phân tách. Để thực hiện điều này, em đã làm việc với hai bộ dữ liệu riêng biệt, tiến hành phân tích và đảm bảo chúng tuân thủ nghiêm ngặt định dạng YOLOv5.</p>
+                <p>Quá trình huấn luyện được thực hiện trên Google Colab để khai thác khả năng xử lý song song của GPU. Em đã áp dụng phương pháp Học chuyển giao, tinh chỉnh từ mô hình <code>yolov5n</code> đã được huấn luyện trước, giúp rút ngắn thời gian hội tụ và cải thiện độ chính xác. Hiệu năng của mỗi mô hình được đánh giá khách quan qua các chỉ số mAP và loss được ghi nhận bởi TensorBoard.</p>
+                <p>Kết quả của giai đoạn này là hai tệp trọng số đã được tối ưu, đóng vai trò là "nhân" xử lý AI cho toàn bộ hệ thống. Phần việc của em đã tạo ra tiền đề cần thiết cho giai đoạn tiếp theo do bạn Nguyễn Văn Dũng đảm nhiệm. Em xin kết thúc phần trình bày của mình.</p>
+            </div>
+        </div>
+
+        <!-- TAB 3: Thành viên B -->
+        <div id="tab-3" class="tab-content">
+             <div class="member-info">
+                <h3>Nguyễn Văn Dũng</h3>
+                <h4>Vai trò: Kỹ sư Thuật toán và Xử lý Ảnh (Algorithm & Image Processing Engineer)</h4>
+            </div>
+            <h4>Phạm vi Công việc:</h4>
+            <ul class="task-list">
+                <li>Tiếp nhận các mô hình đã huấn luyện và chịu trách nhiệm xây dựng các module xử lý logic trong thư mục <code>function/</code>.</li>
+                <li>Phát triển thuật toán <code>deskew()</code> trong module <code>utils_rotate.py</code>, sử dụng các phép biến đổi hình học của OpenCV để chuẩn hóa góc nghiêng của biển số, nâng cao độ chính xác cho giai đoạn OCR.</li>
+                <li>Thiết kế thuật toán <code>read_plate()</code> trong module <code>helper.py</code> để xử lý đầu ra từ mô hình OCR, bao gồm logic phân loại biển 1 dòng/2 dòng và sắp xếp thứ tự ký tự.</li>
+                <li>Xây dựng hàm điều phối <code>process_single_frame()</code>, tích hợp các mô hình AI và các thuật toán xử lý ảnh thành một pipeline thống nhất, có khả năng xử lý một khung hình đầu vào và trả về kết quả hoàn chỉnh.</li>
+                <li>Thực hiện kiểm thử đơn vị (unit testing) cho từng hàm để đảm bảo tính đúng đắn và ổn định trước khi tích hợp vào giao diện người dùng.</li>
+            </ul>
+
+             <h4>Nội dung Thuyết trình:</h4>
+            <div class="presentation">
+                <p>Kính thưa Thầy Giáo, em là Nguyễn Văn Dũng. Tiếp nối giai đoạn của bạn Trung Anh, nhiệm vụ của em là phát triển các thuật toán trung gian và xây dựng một pipeline xử lý logic, nhằm khai thác hiệu quả các mô hình AI đã được huấn luyện.</p>
+                <p>Một trong những thách thức chính là sự đa dạng về góc chụp trong thực tế, dẫn đến hình ảnh biển số bị xiên lệch. Để khắc phục, em đã xây dựng hàm <code>deskew()</code>. Hàm này phân tích hình thái của biển số, tính toán góc nghiêng và tự động xoay ảnh về phương ngang. Đây là bước tiền xử lý quan trọng giúp tối ưu hóa đầu vào cho mô hình OCR.</p>
+                <p>Tiếp theo, để chuyển đổi tập hợp các ký tự rời rạc từ mô hình OCR thành một chuỗi văn bản có nghĩa, em đã phát triển hàm <code>read_plate()</code>. Hàm này có khả năng phân biệt biển số một dòng và hai dòng, sau đó sắp xếp các ký tự theo đúng trật tự logic, đảm bảo kết quả đầu ra chính xác.</p>
+                <p>Cuối cùng, em đã đóng gói toàn bộ quy trình—từ phát hiện, cắt, làm thẳng, đến nhận dạng—vào trong một hàm duy nhất là <code>process_single_frame()</code>. Hàm này là module xử lý trung tâm, sẵn sàng để được tích hợp vào ứng dụng. Phần việc của em được bàn giao cho bạn Phạm Gia Bách để tiếp tục hoàn thiện. Em xin hết ạ.</p>
+            </div>
+        </div>
+
+        <!-- TAB 4: Thành viên C -->
+        <div id="tab-4" class="tab-content">
+            <div class="member-info">
+                <h3>Phạm Gia Bách</h3>
+                <h4>Vai trò: Lập trình viên Giao diện và Phát triển Ứng dụng (GUI & Application Developer)</h4>
+            </div>
+            <h4>Phạm vi Công việc:</h4>
+            <ul class="task-list">
+                <li>Chịu trách nhiệm phát triển toàn bộ ứng dụng phía người dùng trong file <code>app.py</code>.</li>
+                <li>Sử dụng thư viện Tkinter để thiết kế và triển khai giao diện người dùng đồ họa (GUI), đảm bảo tính thẩm mỹ, logic và dễ sử dụng.</li>
+                <li>Lập trình các hàm xử lý sự kiện (event-driven programming) để quản lý tương tác của người dùng với các thành phần trên giao diện.</li>
+                <li>Tích hợp pipeline xử lý <code>process_single_frame()</code> vào luồng hoạt động của ứng dụng cho cả hai chế độ xử lý ảnh tĩnh và webcam thời gian thực.</li>
+                <li>Tối ưu hóa hiệu năng bằng cách áp dụng cơ chế tải mô hình một lần và sử dụng vòng lặp không chặn <code>root.after()</code> cho chức năng webcam, ngăn ngừa tình trạng ứng dụng bị treo.</li>
+                <li>Xây dựng hệ thống quản lý trạng thái và xử lý lỗi, cung cấp các phản hồi trực quan cho người dùng thông qua các hộp thoại thông báo.</li>
+            </ul>
+
+             <h4>Nội dung Thuyết trình:</h4>
+            <div class="presentation">
+                <p>Kính thưa thầy giáo, em là Phạm Gia Bách, thành viên cuối cùng của nhóm. Vai trò của em là đóng gói toàn bộ công nghệ và thuật toán do hai bạn Trung Anh và Dũng phát triển thành một sản phẩm phần mềm hoàn chỉnh và có tính ứng dụng cao.</p>
+                <p>Em đã sử dụng thư viện Tkinter để xây dựng giao diện đồ họa cho ứng dụng. Giao diện được thiết kế để người dùng có thể dễ dàng tương tác qua hai chế độ chính: xử lý một file ảnh tĩnh hoặc nhận dạng trực tiếp qua webcam. Các kết quả, bao gồm hình ảnh đã được xử lý và chuỗi ký tự biển số, được hiển thị một cách rõ ràng và trực quan.</p>
+                <p>Để đảm bảo hiệu năng, ứng dụng được lập trình để tải các mô hình AI có dung lượng lớn vào bộ nhớ chỉ một lần duy nhất khi khởi động. Đối với tính năng webcam, em đã áp dụng phương pháp lập lịch tác vụ <code>root.after()</code>, cho phép ứng dụng vừa xử lý video thời gian thực, vừa giữ cho giao diện luôn phản hồi với các thao tác khác của người dùng.</p>
+                <p>Ngoài ra, em cũng chú trọng đến trải nghiệm người dùng bằng cách xây dựng các cơ chế xử lý lỗi và hiển thị thông báo. Điều này giúp ứng dụng hoạt động ổn định và thân thiện hơn. Sản phẩm cuối cùng là thành quả tổng hợp từ nỗ lực của cả ba thành viên, thể hiện một quy trình hoàn chỉnh từ nghiên cứu AI đến phát triển phần mềm. Phần trình bày của nhóm em đến đây là kết thúc. Em xin chân thành cảm ơn sự lắng nghe của Thầy.</p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const tabs = document.querySelectorAll('.tab-link');
+            const contents = document.querySelectorAll('.tab-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', function() {
+                    const tab_id = this.getAttribute('data-tab');
+
+                    tabs.forEach(item => item.classList.remove('active'));
+                    contents.forEach(item => item.classList.remove('active'));
+
+                    this.classList.add('active');
+                    document.getElementById(tab_id).classList.add('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
